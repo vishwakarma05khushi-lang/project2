@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<input type="password" id="wifi" placeholder="Enter Wi-Fi password">
+<button onclick="audit()">Check</button>
+
+<p id="result"></p>
+
+<script>
+function audit() {
+    let p = document.getElementById("wifi").value;
+
+    if (p.length < 8)
+        result.innerHTML = "Weak: Password should be at least 8 characters.";
+    else if (!(/[A-Z]/.test(p) && /[a-z]/.test(p) && /\d/.test(p) && /[^A-Za-z0-9]/.test(p)))
+        result.innerHTML = "Medium: Add uppercase, lowercase, numbers, and symbols.";
+    else
+        result.innerHTML = "Strong: Good Wi-Fi password.";
+}
+</script>
+
+</body>
+</html>
